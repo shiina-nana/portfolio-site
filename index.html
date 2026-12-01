@@ -12,12 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* 椎菜さんのバナー（M2クーポン・福袋）の色と飾りから取った配色 */
   :root{
-    --ink:#3a3128;     /* こげ茶の文字 */
-    --sub:#6e6253;
-    --gold:#a98a55;    /* シャンパンゴールド */
-    --gold-d:#86683a;
+    --ink:#3a3128;    --sub:#6e6253;
+    --gold:#a98a55;    --gold-d:#86683a;
     --ivory:#fbf8f2;
     --line:#e6dccb;
   }
@@ -34,7 +31,6 @@
   nav a{color:var(--sub);text-decoration:none;font-size:13px;padding:14px 0;}
   nav a:hover{color:var(--gold-d);}
 
-  /* ヘッダー：バナーと同じ、角を切った細い二重枠 */
   header{margin:56px 0 8px;padding:48px 44px 44px;position:relative;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;background:#fff;}
   header::before,header::after{content:"";position:absolute;width:18px;height:18px;background:var(--ivory);border:1px solid var(--gold);transform:rotate(45deg);}
   header::before{top:-10px;left:-10px;} header::after{bottom:-10px;right:-10px;}
@@ -45,13 +41,11 @@
 
   section{padding-top:72px;}
   section.tight{padding-top:48px;}
-  /* 見出しはクーポンの「LINE限定クーポン」みたいなリボン */
   h2{display:inline-block;font-size:19px;font-weight:700;letter-spacing:.12em;color:#fff;background:var(--gold);padding:4px 28px 4px 20px;margin-bottom:20px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);}
   h3{font-size:17px;font-weight:700;line-height:1.6;}
   p{font-size:15px;}
   .sub{color:var(--sub);}
 
-  /* 数字は3つだけ。クーポンの「500円OFF」と同じ扱い */
   .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:36px 0 12px;border-top:1px solid var(--gold);border-bottom:1px dotted var(--gold);}
   .nums div{text-align:center;}
   .nums b{display:block;white-space:nowrap;font-size:clamp(26px,3.8vw,34px);font-weight:700;line-height:1.2;color:var(--gold-d);}
@@ -94,7 +88,6 @@
   dl.skills dd{color:var(--sub);}
 
   footer{margin-top:80px;padding:24px 0 48px;border-top:1px solid var(--gold);color:var(--sub);font-size:12.5px;text-align:center;}
-  footer .script{display:block;font-size:26px;margin-bottom:4px;}
 
   @media(max-width:640px){
     header{padding:36px 24px 32px;margin-top:32px;}
@@ -133,16 +126,16 @@
     <div><b>約40%</b><span>メルマガ開封率（最高46%）</span></div>
     <div><b>月200〜700万円</b><span>メルマガ経由の成約</span></div>
   </div>
-  <p class="nums-note sub">LP・申込フォームは20〜30本ほど制作してきました。GASの自動化スクリプトは10本以上。RPAでは、1日5時間かかっていた予約確認を1時間未満まで減らしました。</p>
+  <p class="nums-note sub">ほかに、LP・申込フォームを20〜30本ほど、GASのスクリプトを10本以上つくっています。</p>
 </section>
 
 <section id="mail">
   <h2>メルマガ</h2>
-  <p class="sub" style="margin:-8px 0 24px;">文面、デザイン、HTML、配信設定、配信後の計測まで一貫して担当しています。</p>
+  <p class="sub" style="margin:-8px 0 24px;">文面・デザイン・HTML・配信設定・配信後の計測まで、全部担当しています。</p>
   <div class="mail">
     <figure>
       <div class="frame"><img src="assets/mail-newsletter.jpg" alt="大手飲食・宿泊グループの月次メルマガ" loading="lazy"></div>
-      <figcaption>大手飲食・宿泊グループの月次メルマガ。季節のごあいさつから始めて、TOPICS、施設ごとの紹介、申込ボタンへと、上から読めば流れがつかめる順に組んでいます。<br><a href="assets/mail-newsletter.jpg" target="_blank" rel="noopener">全体を見る</a></figcaption>
+      <figcaption>大手飲食・宿泊グループの月次メルマガ。季節のごあいさつ、TOPICS、施設ごとの紹介、申込ボタンの順に並べています。<br><a href="assets/mail-newsletter.jpg" target="_blank" rel="noopener">全体を見る</a></figcaption>
     </figure>
     <figure>
       <div class="frame"><img src="assets/mail-hamakids.jpg" alt="教育系クライアントのメルマガテンプレート" loading="lazy"></div>
@@ -169,7 +162,7 @@
   <div class="work">
     <h3>和食店「おせち」LP</h3>
     <figure><img src="assets/lp-osechi-2.jpg" alt="和食店のおせちページ" loading="lazy"></figure>
-    <p>受け取り方法で申込先が変わる案件でした。店舗受け取りはTableCheckの予約・事前決済へ、配送は申込フォームへ進むように、ページの途中で導線を分けています。商品の紹介から注文の流れ、よくあるご質問まで、この1ページで完結するようにまとめました。</p>
+    <p>受け取り方法で申込先が変わる案件でした。店舗受け取りはTableCheckの予約・事前決済へ、配送は申込フォームへ進むように、ページの途中で導線を分けています。ページには商品紹介、注文の流れ、よくあるご質問を入れています。</p>
   </div>
 
   <p class="more sub">ほかに、和食店の特選おせちLP、ギフトチケットの申込LP、年始の宿泊予約フォーム、入会・登録変更フォームなども制作しています。</p>
@@ -187,7 +180,7 @@
   </div>
 
   <div class="bn-title">ヘアサロンのLINE限定クーポン</div>
-  <p class="sub">季節のあいさつ、割引額、利用期間・注意事項の順に並べて、上から読めばわかるようにしました。</p>
+  <p class="sub">季節のあいさつ、割引額、利用期間・注意事項の順に並べました。</p>
   <div class="bn-grid two">
     <a href="assets/banner-hair-coupon.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-coupon.jpg" alt="ヘアサロンのLINE限定クーポンバナー" loading="lazy"></a>
   </div>
@@ -204,7 +197,7 @@
   <h2>GAS・RPAでの業務改善</h2>
   <h3>予約確認をRPAで自動化</h3>
   <div class="ba"><b>1日5時間</b><small>から</small><b class="after">1時間未満</b><small>に</small></div>
-  <p>予約情報の確認と転記を、毎日手作業でやっていました。そこをRPAにして、確認にかかる時間を1時間未満まで落としています。</p>
+  <p>毎日手作業でやっていた予約情報の確認と転記を、RPAに置きかえました。</p>
 
   <h3 style="margin-top:32px;">GASでつくったもの（10本以上）</h3>
   <ul class="list">
@@ -225,10 +218,9 @@
     <div><h3>業務の自動化</h3>
       <ul class="list"><li>GASでの業務自動化</li><li>スプレッドシートの整理・効率化</li><li>顧客データの照合・整備</li><li>業務フローの見直しの提案</li></ul></div>
   </div>
-  <p style="margin-top:24px;">リモートでの継続的な運用のお手伝いが中心です。単発の制作もお受けしています。</p>
 
   <h3 style="margin-top:32px;">準備中のアプリ：チェックポイント</h3>
-  <p>毎日のおしたくを冒険にする、子ども向けのアプリ。朝のおしたく、帰ってからのこと、寝る前のことを「できた！」で進めていきます。</p>
+  <p>子どもが朝のおしたく、帰ってからのこと、寝る前のことを「できた！」で進めていくアプリです。いま作っています。</p>
   <a class="url" href="https://kodomo-quest.kodomo-lab.workers.dev" target="_blank" rel="noopener">kodomo-quest.kodomo-lab.workers.dev</a>
 </section>
 
@@ -255,7 +247,7 @@
   </ul>
 </section>
 
-<footer><span class="script">Thank you</span>© 2026 Shiina Hatamura</footer>
+<footer>© 2026 Shiina Hatamura</footer>
 
 </div>
 </body>
