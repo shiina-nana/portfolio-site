@@ -9,249 +9,911 @@
 <meta property="og:title" content="畑村 椎菜 ポートフォリオ">
 <meta property="og:description" content="メルマガ運用、LP・フォーム制作、GAS・RPAでの業務の自動化">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#e4e9ef">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#3a3128;    --sub:#6e6253;
-    --gold:#a98a55;    --gold-d:#86683a;
-    --ivory:#fbf8f2;
-    --line:#e6dccb;
+    --bg:#e4e9ef;
+    --ink:#39434f;
+    --sub:#6d7987;
+    --shade:#b7c3d2;
+    --lit:#ffffff;
+    --neu:9px 9px 18px var(--shade), -9px -9px 18px var(--lit);
+    --neu-sm:5px 5px 10px var(--shade), -5px -5px 10px var(--lit);
+    --neu-in:inset 4px 4px 9px var(--shade), inset -4px -4px 9px var(--lit);
+    --neu-in-lg:inset 7px 7px 14px var(--shade), inset -7px -7px 14px var(--lit);
+    --sun1:#ed8f5a;
+    --sun2:#ebc157;
+    --accent:#c4692f;
+    --screen1:#2c323b;
+    --screen2:#232830;
+    --s-ink:#e7edf4;
+    --s-sub:#8e9cad;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-padding-top:56px;}
-  body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--ivory);line-height:1.85;-webkit-text-size-adjust:100%;}
-  .wrap{max-width:860px;margin:0 auto;padding:0 24px;}
-  a{color:var(--gold-d);}
-  a:focus-visible{outline:2px solid var(--gold-d);outline-offset:2px;}
-  h1,h2,h3,.nums b,.ba b{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;}
-  .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);letter-spacing:0;}
-
-  nav{position:sticky;top:0;z-index:10;background:rgba(251,248,242,.95);border-bottom:1px solid var(--line);}
-  nav .wrap{display:flex;gap:24px;overflow-x:auto;white-space:nowrap;}
-  nav a{color:var(--sub);text-decoration:none;font-size:13px;padding:14px 0;}
-  nav a:hover{color:var(--gold-d);}
-
-  header{margin:56px 0 8px;padding:48px 44px 44px;position:relative;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-7px;background:#fff;}
-  header::before,header::after{content:"";position:absolute;width:18px;height:18px;background:var(--ivory);border:1px solid var(--gold);transform:rotate(45deg);}
-  header::before{top:-10px;left:-10px;} header::after{bottom:-10px;right:-10px;}
-  header .script{font-size:clamp(30px,5vw,42px);line-height:1;display:block;margin-bottom:8px;}
-  header h1{font-size:clamp(32px,6vw,46px);font-weight:600;letter-spacing:.12em;line-height:1.3;}
-  header p{margin-top:16px;font-size:16px;max-width:600px;}
-  .sprig{display:block;width:120px;height:20px;margin-top:20px;}
-
-  section{padding-top:72px;}
-  section.tight{padding-top:48px;}
-  h2{display:inline-block;font-size:19px;font-weight:600;letter-spacing:.08em;color:#fff;background:var(--gold-d);padding:4px 28px 4px 20px;margin-bottom:20px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);}
-  h3{font-size:17px;font-weight:600;line-height:1.6;}
-  p{font-size:15px;}
-  .sub{color:var(--sub);}
-  .lead{margin:-8px 0 24px;}
-  h3.gap{margin-top:32px;}
-
-  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:36px 0 12px;border-top:1px solid var(--gold);border-bottom:1px dotted var(--gold);}
-  .nums div+div{padding-left:32px;border-left:1px dotted var(--gold);}
-  .nums b{display:block;white-space:nowrap;font-size:clamp(26px,3.8vw,34px);font-weight:600;line-height:1.2;color:var(--gold-d);font-variant-numeric:tabular-nums;}
-  .nums span{display:block;font-size:13px;color:var(--sub);margin-top:8px;}
-  .nums-note{margin-top:24px;}
-
-  .mail{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
-  .mail figure img{width:100%;display:block;border:1px solid var(--line);background:#fff;}
-  .mail figure .frame{max-height:760px;overflow:hidden;}
-  figcaption{font-size:14px;color:var(--sub);margin-top:12px;}
-  figcaption a{font-size:13px;}
-
-  .work{padding:28px 0;border-top:1px dotted var(--gold);}
-  .work:first-of-type{border-top:none;padding-top:0;}
-  .work figure{margin:16px 0 4px;}
-  .work figure img{width:100%;display:block;border:1px solid var(--line);}
-  .work .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;}
-  .work .pair figure{margin:0;}
-  .work p{margin-top:8px;}
-  .work .url{font-size:13px;word-break:break-all;}
-  .more{margin-top:8px;padding-top:20px;border-top:1px dotted var(--gold);}
-
-  .bn-title{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;font-size:16px;font-weight:600;margin:28px 0 4px;}
-  .bn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;}
-  .bn-grid.two{grid-template-columns:repeat(2,1fr);max-width:560px;}
-  .bn-grid img{width:100%;display:block;}
-
-  .ba{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:8px 0 16px;}
-  .ba b{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;}
-  .ba b.after{color:var(--gold-d);}
-  .ba small{font-size:13px;color:var(--sub);font-weight:400;}
-  ul.list{list-style:none;margin-top:8px;}
-  ul.list li{font-size:15px;padding:2px 0 2px 1.1em;position:relative;}
-  ul.list li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:5px;border:1px solid var(--gold);transform:rotate(45deg);}
-
-
-  dl.skills div{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:8px 0;font-size:14px;border-bottom:1px dotted var(--gold);}
-  dl.skills dt{font-weight:600;}
-  dl.skills dd{color:var(--sub);}
-  dl.svc div{grid-template-columns:11em 1fr;}
-  dl.svc dd{color:var(--ink);}
-  .app{margin-top:40px;}
-
-  footer{margin-top:80px;padding:24px 0 48px;border-top:1px solid var(--gold);color:var(--sub);font-size:13px;}
-
-  @media(max-width:640px){
-    header{padding:36px 24px 32px;margin-top:32px;}
-    .nums{grid-template-columns:1fr;gap:20px;}
-    .nums div+div{padding-left:0;border-left:none;}
-    .mail{grid-template-columns:1fr;}
-    .bn-grid{grid-template-columns:1fr 1fr;}
-    .work .pair{grid-template-columns:1fr;}
-    dl.skills div{grid-template-columns:1fr;gap:0;}
+  html{scroll-behavior:smooth;scroll-padding-top:96px;}
+  body{
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.9;
+    -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
   }
-  @media print{
-    @page{size:A4;margin:12mm;}
-    body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-    nav{display:none;} section{padding-top:32px;} h2{break-after:avoid;}
-    .work,.mail figure,.nums{break-inside:avoid;} .mail figure .frame{max-height:520px;}
+  img{max-width:100%;}
+  a{color:var(--accent);text-decoration:none;}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px;}
+  ::selection{background:rgba(237,143,90,.28);}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- nav ---------- */
+  .topbar{position:sticky;top:0;z-index:50;padding:16px 0 10px;background:linear-gradient(var(--bg) 72%,rgba(228,233,239,0));}
+  .nav-in{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:10px 12px 10px 16px;border-radius:22px;background:var(--bg);box-shadow:var(--neu-sm);
+  }
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);}
+  .brand-mark{
+    width:38px;height:38px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--bg);box-shadow:var(--neu-in);
+    font-family:Manrope,sans-serif;font-weight:800;font-size:16px;color:var(--accent);
+  }
+  .brand-txt{display:flex;flex-direction:column;line-height:1.35;}
+  .brand-txt b{font-size:12px;font-weight:500;color:var(--sub);letter-spacing:.06em;}
+  .brand-txt i{font-family:Manrope,sans-serif;font-style:normal;font-weight:700;font-size:14px;color:var(--ink);letter-spacing:.01em;}
+  .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .links::-webkit-scrollbar{display:none;}
+  .links a{
+    color:var(--sub);font-size:13px;white-space:nowrap;padding:8px 12px;border-radius:12px;transition:color .2s,box-shadow .2s;
+  }
+  .links a:hover{color:var(--accent);box-shadow:var(--neu-sm);}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center;padding:56px 0 8px;}
+  .hero-copy{max-width:470px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;color:var(--sub);
+    padding:6px 14px;border-radius:999px;box-shadow:var(--neu-in);margin-bottom:26px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--sun1);display:block;}
+  .hero-name{
+    font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.045em;line-height:.92;
+    font-size:clamp(52px,7.6vw,92px);color:#e9eef4;
+    text-shadow:9px 9px 20px #b4c1d1, -8px -8px 18px #ffffff;
+    margin-left:-2px;
+  }
+  .hero-jp{display:flex;align-items:baseline;gap:14px;margin-top:20px;}
+  .hero-jp b{font-size:17px;font-weight:700;letter-spacing:.16em;}
+  .hero-jp span{font-size:11px;letter-spacing:.18em;color:var(--sub);font-family:Manrope,sans-serif;}
+  .hero-lines{margin-top:22px;font-size:13.5px;color:var(--sub);line-height:2.05;}
+  .hero-lines strong{color:var(--ink);font-weight:500;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;}
+
+  .btn-sun{
+    display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#f09a63,var(--sun2));color:#42260f;
+    font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.02em;
+    box-shadow:6px 6px 16px #c2b3a1, -6px -6px 14px #ffffff, inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn-sun:hover{transform:translateY(-2px);box-shadow:8px 10px 22px #c0b0a0, -6px -6px 14px #ffffff, inset 0 1px 0 rgba(255,255,255,.6);}
+  .btn-sun:active{transform:translateY(0);box-shadow:inset 3px 3px 8px rgba(150,110,60,.4), inset -2px -2px 6px rgba(255,255,255,.5);}
+  .btn-sun svg{width:16px;height:16px;}
+  .btn-neu{
+    display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;
+    background:var(--bg);color:var(--ink);font-size:14px;font-weight:500;
+    box-shadow:var(--neu-sm);transition:box-shadow .2s,color .2s;
+  }
+  .btn-neu:hover{box-shadow:var(--neu);color:var(--accent);}
+
+  /* ---------- monitor ---------- */
+  .rig{
+    background:var(--bg);border-radius:30px;padding:18px 18px 14px;box-shadow:var(--neu);
+    position:relative;
+  }
+  .rig-top{display:flex;align-items:center;gap:10px;padding:0 6px 12px;}
+  .rig-dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--sun1),var(--sun2));box-shadow:0 0 0 3px rgba(237,143,90,.14);flex:0 0 auto;}
+  .rig-title{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink);}
+  .rig-meta{margin-left:auto;font-family:Manrope,sans-serif;font-size:10.5px;letter-spacing:.1em;color:var(--sub);}
+  .screen{
+    position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 14px;
+    background:linear-gradient(165deg,var(--screen1),var(--screen2));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09), inset 0 -18px 40px rgba(0,0,0,.35), 0 1px 0 #fff;
+    color:var(--s-ink);
+  }
+  .screen::after{
+    content:"";position:absolute;inset:0;pointer-events:none;border-radius:18px;
+    background:radial-gradient(120% 80% at 20% 0%,rgba(255,255,255,.07),transparent 60%);
+  }
+  .scan{
+    position:absolute;left:0;right:0;top:-40%;height:40%;pointer-events:none;
+    background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.07),rgba(255,255,255,0));
+    animation:boot 1.5s ease-out 1 both;
+  }
+  @keyframes boot{0%{top:-40%;opacity:0}20%{opacity:1}100%{top:110%;opacity:0}}
+  .screen-head{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+  .s-label{font-size:12px;font-weight:500;letter-spacing:.04em;color:#cbd6e2;}
+  .s-live{display:inline-flex;align-items:center;gap:6px;font-family:Manrope,sans-serif;font-size:9.5px;letter-spacing:.16em;color:var(--s-sub);}
+  .s-live i{width:5px;height:5px;border-radius:50%;background:#7fd6a4;box-shadow:0 0 6px rgba(127,214,164,.8);animation:blink 2.6s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  .panels{display:grid;margin-top:14px;position:relative;z-index:1;}
+  .panel{grid-area:1/1;padding-top:0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease,visibility .4s;}
+  .panel.is-on{opacity:1;visibility:visible;transform:none;}
+
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  .kpi{
+    background:rgba(255,255,255,.045);border-radius:12px;padding:10px 11px 9px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .kpi b{display:flex;align-items:baseline;gap:2px;font-family:Manrope,sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .kpi b.tiny{font-size:14px;letter-spacing:.01em;}
+  .kpi b i{font-style:normal;font-size:11px;font-weight:500;color:var(--sun1);margin-left:2px;letter-spacing:0;}
+  .kpi span{display:block;margin-top:3px;font-size:10px;color:var(--s-sub);line-height:1.4;}
+
+  .vis{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;margin-top:10px;}
+  .vis.one{grid-template-columns:1fr;}
+
+  /* mail stack */
+  .stack{position:relative;overflow:hidden;background:rgba(255,255,255,.035);border-radius:12px;padding:8px;display:grid;gap:5px;}
+  .blk{
+    display:flex;align-items:center;gap:8px;font-size:10.5px;color:#cfd9e4;
+    background:rgba(255,255,255,.045);border-radius:7px;padding:6px 9px;line-height:1.3;
+  }
+  .blk em{font-style:normal;font-family:Manrope,sans-serif;font-size:9px;color:var(--s-sub);letter-spacing:.06em;}
+  .blk.cta{background:linear-gradient(120deg,rgba(237,143,90,.9),rgba(235,193,87,.9));color:#3b2410;font-weight:700;}
+  .blk.cta em{color:rgba(59,36,16,.6);}
+  .stack-scan{position:absolute;left:0;right:0;height:34px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.1),rgba(255,255,255,0));animation:sweep 4.2s linear infinite;pointer-events:none;}
+  @keyframes sweep{0%{top:-34px}100%{top:100%}}
+
+  /* gauge */
+  .gauge{background:rgba(255,255,255,.035);border-radius:12px;padding:12px 12px 10px;display:flex;flex-direction:column;justify-content:center;}
+  .gauge-top{display:flex;align-items:baseline;justify-content:space-between;font-size:10px;color:var(--s-sub);}
+  .gauge-top b{font-family:Manrope,sans-serif;font-size:16px;color:#fff;font-weight:800;letter-spacing:-.01em;}
+  .gauge-top b i{font-style:normal;font-size:10px;color:var(--sun1);font-weight:500;margin-left:4px;}
+  .g-track{position:relative;height:7px;margin-top:14px;border-radius:99px;background:rgba(0,0,0,.4);box-shadow:inset 1px 1px 3px rgba(0,0,0,.6);overflow:visible;}
+  .g-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,#f09a63,var(--sun2));box-shadow:0 0 10px rgba(237,143,90,.45);transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s;}
+  .is-on .g-fill{width:40%;}
+  .g-peak{position:absolute;top:-4px;bottom:-4px;left:46%;width:2px;border-radius:2px;background:rgba(255,255,255,.55);}
+  .g-peak span{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:8.5px;color:#cfd9e4;white-space:nowrap;letter-spacing:.02em;}
+  .g-scale{display:flex;justify-content:space-between;margin-top:8px;font-size:8.5px;color:#6e7b8b;font-family:Manrope,sans-serif;}
+
+  /* form demo */
+  .demo{background:rgba(255,255,255,.035);border-radius:12px;padding:11px 12px 13px;}
+  .demo-row{display:flex;align-items:center;gap:8px;min-height:26px;flex-wrap:wrap;}
+  .demo-row+.demo-row{margin-top:9px;}
+  .demo-lab{width:64px;flex:0 0 auto;font-size:10px;color:var(--s-sub);}
+  .chips{display:flex;gap:5px;}
+  .chip{
+    font-size:9.5px;padding:4px 9px;border-radius:99px;color:#b9c5d2;background:rgba(255,255,255,.05);cursor:pointer;
+    transition:background .25s,color .25s,box-shadow .25s;user-select:none;
+  }
+  .chip.is-on{background:linear-gradient(120deg,rgba(237,143,90,.95),rgba(235,193,87,.95));color:#3b2410;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.3);}
+  .demo .chip:nth-child(2){animation:chipCycle 7s ease-in-out infinite;}
+  @keyframes chipCycle{0%,30%{background:rgba(255,255,255,.05);color:#b9c5d2;font-weight:400}42%,84%{background:linear-gradient(120deg,rgba(237,143,90,.95),rgba(235,193,87,.95));color:#3b2410;font-weight:700}96%,100%{background:rgba(255,255,255,.05);color:#b9c5d2;font-weight:400}}
+  .demo-reveal{overflow:hidden;opacity:0;max-height:0;transition:opacity .3s,max-height .3s;}
+  .demo-reveal .field{margin-top:5px;font-size:9.5px;color:#7d8a9a;border:1px dashed rgba(255,255,255,.16);border-radius:6px;padding:5px 8px;background:rgba(0,0,0,.16);}
+  @keyframes revealCycle{0%,30%{opacity:0;max-height:0;margin-top:0}42%,84%{opacity:1;max-height:52px;margin-top:8px}94%,100%{opacity:0;max-height:0;margin-top:0}}
+  .demo .demo-reveal{animation:revealCycle 7s ease-in-out infinite;}
+  .demo.is-open .demo-reveal{animation:none;opacity:1;max-height:52px;margin-top:8px;}
+  .demo.is-open .chip:nth-child(2){animation:none;background:linear-gradient(120deg,rgba(237,143,90,.95),rgba(235,193,87,.95));color:#3b2410;font-weight:700;}
+  .qty{display:flex;align-items:center;gap:0;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06);}
+  .qty span{width:20px;text-align:center;font-size:11px;color:#cfd9e4;line-height:20px;}
+  .qty b{width:26px;text-align:center;font-family:Manrope,sans-serif;font-size:10.5px;color:#fff;font-weight:700;}
+  .demo-total{margin-left:auto;font-family:Manrope,sans-serif;font-size:10.5px;color:#fff;letter-spacing:.01em;}
+
+  /* flow */
+  .flow{display:flex;align-items:center;gap:5px;margin-top:10px;}
+  .bars3{margin-top:10px;background:rgba(255,255,255,.035);border-radius:12px;padding:11px 12px 12px;}
+  .b3-row{display:flex;align-items:center;gap:8px;font-size:9.5px;color:var(--s-sub);}
+  .b3-row+.b3-row{margin-top:7px;}
+  .b3-row>span{width:26px;flex:0 0 auto;}
+  .b3-track{flex:1 1 auto;height:6px;border-radius:99px;background:rgba(0,0,0,.38);box-shadow:inset 1px 1px 2px rgba(0,0,0,.55);overflow:hidden;}
+  .b3-track i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.22);}
+  .b3-track i.now{background:linear-gradient(90deg,#f09a63,var(--sun2));}
+  .b3-row>b{width:64px;flex:0 0 auto;text-align:right;font-family:Manrope,sans-serif;font-weight:700;font-size:10px;color:#dfe7ef;}
+  .node{
+    flex:1 1 0;min-width:0;text-align:center;font-size:9.5px;line-height:1.35;color:#cfd9e4;
+    background:rgba(255,255,255,.05);border-radius:9px;padding:9px 4px;
+  }
+  .node.last{background:linear-gradient(120deg,rgba(237,143,90,.85),rgba(235,193,87,.85));color:#3b2410;font-weight:700;}
+  .edge{position:relative;flex:0 0 14px;height:2px;border-radius:2px;background:rgba(255,255,255,.14);}
+  .edge i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--sun2);box-shadow:0 0 8px rgba(235,193,87,.9);animation:travel 3.4s linear infinite;}
+  .edge:nth-of-type(2) i{animation-delay:.85s;}
+  .edge:nth-of-type(3) i{animation-delay:1.7s;}
+  .edge:nth-of-type(4) i{animation-delay:2.55s;}
+  @keyframes travel{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 6px);opacity:0}}
+  .vis-note{margin-top:9px;font-size:9.5px;color:#7d8a9a;line-height:1.5;}
+
+  /* dials */
+  .dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;}
+  .dial{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 6px;border:0;border-radius:14px;background:var(--bg);color:var(--sub);
+    font-family:inherit;font-size:11.5px;font-weight:500; letter-spacing:.01em;cursor:pointer;
+    box-shadow:var(--neu-sm);transition:box-shadow .22s,color .22s,transform .12s;
+  }
+  .dial svg{width:15px;height:15px;flex:0 0 auto;opacity:.85;}
+  .dial:hover{color:var(--ink);}
+  .dial:active{transform:translateY(1px);}
+  .dial[aria-selected="true"]{box-shadow:var(--neu-in);color:var(--accent);font-weight:700;}
+  .dial[aria-selected="true"] svg{opacity:1;}
+  .rig-hint{margin-top:10px;text-align:center;font-size:10.5px;color:#93a0ae;letter-spacing:.02em;}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:64px;}
+  .stat{
+    background:var(--bg);border-radius:20px;padding:24px 24px 22px;box-shadow:var(--neu);
+  }
+  .stat b{
+    display:flex;align-items:baseline;gap:2px;font-family:Manrope,sans-serif;font-weight:800;
+    font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;
+  }
+  .stat b span{font-size:12px;font-weight:500;margin-left:3px;letter-spacing:0;color:var(--sub);}
+  .stat em{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--sub);line-height:1.6;}
+
+  /* ---------- sections ---------- */
+  section:not(.panel){padding-top:104px;}
+  h2.sec{display:flex;align-items:center;gap:14px;font-size:clamp(19px,2.2vw,23px);font-weight:700;letter-spacing:.04em;word-break:auto-phrase;}
+  h2.sec::before{
+    content:"";width:5px;height:26px;border-radius:3px;flex:0 0 auto;
+    background:linear-gradient(180deg,var(--sun1),var(--sun2));
+    box-shadow:3px 3px 8px rgba(190,170,150,.55), -2px -2px 6px #fff;
+  }
+  .lead{margin:10px 0 36px;font-size:14px;color:var(--sub);max-width:640px;}
+  h3{font-size:16.5px;font-weight:700;line-height:1.65;letter-spacing:.01em;word-break:auto-phrase;}
+  p{font-size:14px;}
+  .sub{color:var(--sub);}
+
+  /* pickup */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:6px;}
+  .card{
+    display:flex;flex-direction:column;background:var(--bg);border-radius:22px;padding:14px 14px 18px;
+    box-shadow:var(--neu);color:var(--ink);transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:11px 11px 24px var(--shade), -9px -9px 20px var(--lit);}
+  .thumb{border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:var(--neu-in);line-height:0;display:block;}
+  .thumb img{width:100%;height:150px;object-fit:cover;object-position:center;display:block;border-radius:14px;}
+  .thumb-dark{
+    height:150px;display:grid;place-items:center;border-radius:14px;
+    background:linear-gradient(165deg,var(--screen1),var(--screen2));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), inset 0 -14px 30px rgba(0,0,0,.35);
+  }
+  .tg{width:70%;display:grid;justify-items:center;gap:0;}
+  .tg i{font-style:normal;font-size:10px;letter-spacing:.02em;color:#cfd9e4;background:rgba(255,255,255,.06);border-radius:7px;padding:5px 8px;width:100%;text-align:center;line-height:1.4;}
+  .tg i.on{background:linear-gradient(120deg,rgba(237,143,90,.95),rgba(235,193,87,.95));color:#3b2410;font-weight:700;}
+  .tg-line{display:block;width:1px;height:9px;background:rgba(255,255,255,.2);}
+  .card-body{padding:16px 6px 0;display:flex;flex-direction:column;flex:1;}
+  .card-k{font-size:11px;letter-spacing:.1em;color:var(--sub);}
+  .card-body h3{margin-top:4px;font-size:15.5px;}
+  .card-body p{margin-top:8px;font-size:12.5px;line-height:1.75;color:var(--sub);flex:1;}
+  .card-go{margin-top:14px;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--accent);font-weight:500;}
+  .card-go::after{content:"→";font-family:Manrope,sans-serif;transition:transform .2s;}
+  .card:hover .card-go::after{transform:translateX(3px);}
+
+  /* frames */
+  .shot{background:var(--bg);border-radius:20px;padding:10px;box-shadow:var(--neu-sm);line-height:0;}
+  .shot img{width:100%;display:block;border-radius:11px;background:#fff;}
+  .shot a{display:block;line-height:0;}
+  .frame{max-height:760px;overflow:hidden;border-radius:11px;}
+  .frame img{border-radius:0;}
+  figcaption{margin-top:12px;font-size:12.5px;line-height:1.8;color:var(--sub);}
+  figure{margin:0;}
+
+  .mail-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
+  .mail-grid .frame{height:620px;}
+  .mail-grid .frame img{height:100%;object-fit:cover;object-position:top center;}
+  .btn-mini{
+    display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:7px 14px;border-radius:999px;
+    background:var(--bg);box-shadow:var(--neu-sm);font-size:11.5px;color:var(--accent);
+    transition:box-shadow .2s,color .2s;
+  }
+  .btn-mini:hover{box-shadow:var(--neu-in);}
+
+  .work{padding-top:36px;margin-top:36px;border-top:1px solid rgba(120,140,165,.22);}
+  .work:first-of-type{padding-top:0;margin-top:0;border-top:0;}
+  .work h3{margin-bottom:16px;}
+  .work .shot{margin-bottom:16px;}
+  .work p{margin-top:10px;font-size:13.5px;line-height:1.95;}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px;}
+  .pair figcaption{font-size:11.5px;}
+
+  .bn-title{font-size:14px;font-weight:700;margin:36px 0 4px;letter-spacing:.02em;}
+  .bn-title:first-of-type{margin-top:0;}
+  .bn-note{font-size:12.5px;color:var(--sub);margin-bottom:14px;}
+  .bn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .bn-grid.two{grid-template-columns:repeat(2,1fr);max-width:620px;}
+  .bn-grid .shot{padding:8px;border-radius:16px;}
+  .bn-grid img{border-radius:8px;}
+
+  /* before / after */
+  .ba{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px 14px;margin:6px 0 18px;}
+  .ba-big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ba-big.now{color:var(--accent);}
+  .ba small{font-size:12px;color:var(--sub);}
+  .ba-arrow{font-family:Manrope,sans-serif;color:var(--sub);font-size:18px;}
+
+  ul.list{list-style:none;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;}
+  ul.list li{font-size:13.5px;padding:6px 0 6px 18px;position:relative;color:var(--ink);}
+  ul.list li::before{
+    content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;
+    background:var(--bg);box-shadow:2px 2px 4px var(--shade), -1px -1px 3px #fff;
+  }
+  ul.list.one{grid-template-columns:1fr;}
+
+  /* skills */
+  .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px;}
+  .pill{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:16px;padding:14px 18px;box-shadow:var(--neu-sm);}
+  .pill b{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.02em;min-width:88px;}
+  .pill span{font-size:13px;color:var(--ink);}
+
+  .app-box{margin-top:36px;background:var(--bg);border-radius:22px;padding:26px 28px;box-shadow:var(--neu-in);}
+  .app-box h3{font-size:15px;}
+  .app-box p{margin-top:8px;font-size:13px;color:var(--sub);}
+  .app-box a{font-family:Manrope,sans-serif;font-size:12.5px;word-break:break-all;display:inline-block;margin-top:10px;}
+
+  /* contact */
+  .contact-box{
+    margin-top:6px;background:var(--bg);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:var(--neu);
+    display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;
+  }
+  .contact-box h3{font-size:19px;line-height:1.6;}
+  .contact-box > div > p{margin-top:10px;font-size:13.5px;color:var(--sub);}
+  .contact-box .hero-actions{margin-top:24px;}
+
+  footer{margin-top:96px;padding:32px 0 56px;border-top:1px solid rgba(120,140,165,.22);}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:11.5px;color:var(--sub);font-family:Manrope,sans-serif;letter-spacing:.04em;}
+  .foot a{color:var(--sub);}
+  .foot a:hover{color:var(--accent);}
+
+  .reveal{opacity:0;transform:translateY(20px);}
+  .reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:980px){
+    .hero{grid-template-columns:1fr;gap:44px;padding-top:40px;}
+    .hero-copy{max-width:none;}
+    .cards{grid-template-columns:1fr;gap:18px;}
+    .thumb img{height:170px;}
+    .contact-box{grid-template-columns:1fr;gap:22px;}
+  }
+  @media(max-width:820px){
+    .wrap{padding:0 20px;}
+    .stats{grid-template-columns:1fr;gap:14px;margin-top:44px;}
+    .stat{padding:20px 22px;}
+    .mail-grid{grid-template-columns:1fr;gap:30px;}
+    .pair{grid-template-columns:1fr;gap:20px;}
+    .bn-grid{grid-template-columns:1fr 1fr;gap:12px;}
+    .bn-grid.two{grid-template-columns:1fr 1fr;}
+    ul.list{grid-template-columns:1fr;}
+    .pills{grid-template-columns:1fr;}
+    .pill{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;}
+    .pill b{min-width:0;}
+    .links a{padding:8px 10px;font-size:12.5px;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 16px;}
+    .topbar{padding:10px 0 6px;}
+    .nav-in{padding:8px 10px;gap:10px;flex-wrap:nowrap;}
+    .brand-mark{width:34px;height:34px;font-size:15px;}
+    .brand-txt b{display:none;}
+    .brand-txt i{font-size:13px;}
+    .links{margin-left:auto;max-width:100%;
+      -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);
+      mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%);
+    }
+    .links a:last-child{padding-right:26px;}
+    .hero{padding-top:28px;gap:36px;}
+    .hero-name{font-size:clamp(46px,13vw,64px);text-shadow:6px 6px 14px #b4c1d1, -6px -6px 12px #fff;}
+    .eyebrow{margin-bottom:20px;font-size:11px;}
+    .hero-lines{font-size:12.5px;line-height:1.95;}
+    .hero-actions{gap:10px;margin-top:26px;}
+    .btn-sun,.btn-neu{padding:14px 22px;font-size:13px;flex:1 1 auto;justify-content:center;}
+    .rig{padding:12px 12px 10px;border-radius:24px;}
+    .screen{padding:13px 12px 12px;border-radius:15px;}
+    .kpi b{font-size:17px;}
+    .kpi b.tiny{font-size:12px;}
+    .kpi b i{font-size:10px;}
+    .kpi span{font-size:9px;}
+    .vis{grid-template-columns:1fr;gap:8px;}
+    .vis.one{grid-template-columns:1fr;}
+    .dials{gap:6px;margin-top:12px;}
+    .dial{padding:11px 4px;font-size:10.5px;gap:5px;border-radius:12px;flex-direction:column;}
+    .dial svg{width:16px;height:16px;}
+    .rig-hint{font-size:10px;}
+    .flow{gap:3px;}
+    .node{font-size:8.5px;padding:8px 3px;}
+    .edge{flex:0 0 8px;}
+    section{padding-top:72px;}
+    .lead{font-size:13px;margin-bottom:28px;}
+    .ba{gap:4px 10px;}
+    .contact-box{padding:24px 20px;border-radius:22px;}
+    .app-box{padding:22px 20px;}
+    footer{margin-top:64px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+    .reveal{opacity:1;transform:none;}
+    .scan{display:none;}
   }
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a href="#mail">メルマガ</a><a href="#lp">LP・フォーム</a><a href="#banner">バナー</a><a href="#auto">業務改善</a><a href="#services">対応業務</a><a href="#skill">スキル</a><a href="#contact">ご相談</a>
-</div></nav>
-
-<div class="wrap">
-
-<header>
-  <span class="script">Shiina Hatamura</span>
-  <h1>畑村 椎菜</h1>
-  <p>メールマーケティング歴は約10年。会員約20万人のメルマガをつくって配信しながら、LP・申込フォームの制作や、GAS・RPAでの業務の自動化も担当してきました。</p>
-  <svg class="sprig" viewBox="0 0 120 20" aria-hidden="true" fill="none" stroke="#a98a55" stroke-width="1"><path d="M2 10H118"/><path d="M60 10c-6-7-14-7-18-4 5 3 12 4 18 4zM60 10c6-7 14-7 18-4-5 3-12 4-18 4zM60 10c-5 5-11 6-15 4M60 10c5 5 11 6 15 4"/></svg>
-</header>
-
-<section id="numbers" class="tight">
-  <div class="nums">
-    <div><b>約20万人</b><span>メルマガの配信規模（月3回）</span></div>
-    <div><b>約40%</b><span>メルマガ開封率（最高46%）</span></div>
-    <div><b>月200〜700万円</b><span>メルマガ経由の成約</span></div>
-  </div>
-  <p class="nums-note sub">ほかに、LP・申込フォームを20〜30本ほど、GASのスクリプトを10本以上つくっています。</p>
-</section>
-
-<section id="mail">
-  <h2>メルマガ</h2>
-  <p class="sub lead">文面・デザイン・HTML・配信設定・配信後の計測まで、全部担当しています。</p>
-  <div class="mail">
-    <figure>
-      <div class="frame"><img src="assets/mail-newsletter.jpg" alt="大手飲食・宿泊グループの月次メルマガ" loading="lazy"></div>
-      <figcaption>大手飲食・宿泊グループの月次メルマガ。季節のごあいさつ、TOPICS、施設ごとの紹介、申込ボタンの順に並べています。<br><a href="assets/mail-newsletter.jpg" target="_blank" rel="noopener">全体を見る</a></figcaption>
-    </figure>
-    <figure>
-      <div class="frame"><img src="assets/mail-hamakids.jpg" alt="教育系クライアントのメルマガテンプレート" loading="lazy"></div>
-      <figcaption>業務委託で担当している教育系クライアントのメルマガ。校舎名・担当者名・連絡先を差し替えるだけで使えるテンプレートにしています。<br><a href="assets/mail-hamakids.jpg" target="_blank" rel="noopener">全体を見る</a></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="lp">
-  <h2>LP・申込フォーム</h2>
-  <p class="sub lead">飲食・宿泊グループの公開ページです。デザインからコーディングまで、b→dash上で制作しました。</p>
-
-  <div class="work">
-    <h3>料亭・飲食店「おせち」注文LP＋申込フォーム</h3>
-    <figure><img src="assets/lp-osechi-1.jpg" alt="おせちの注文ページ" loading="lazy"></figure>
-    <p>おせち2種類を並べて、中身と価格を見比べられる構成にしました。数量は「−」「＋」のボタンで選ぶ形で、押すたびに合計金額がその場で変わります。</p>
-    <p>申込フォームは、選んだ内容に応じて入力項目が切り替わるようにJavaScriptを組みました。受け取り方法で「配送」を選ぶと配送先の欄が開き、支払い方法で「請求書払い」、送付方法で「郵送（別のご住所へ）」を選ぶと請求書の送付先欄が出ます。領収書の発行を希望したときだけ、宛名と但し書きの欄があらわれます。</p>
-    <div class="pair">
-      <figure><img src="assets/lp-osechi-1-calc.jpg" alt="数量ボタンと合計金額の自動計算" loading="lazy"><figcaption>数量ボタンで合計金額が変わる</figcaption></figure>
-      <figure><img src="assets/lp-osechi-1-form.jpg" alt="支払い方法や領収書の希望に応じて入力欄が切り替わるフォーム" loading="lazy"><figcaption>請求書払い・領収書希望を選ぶと、必要な欄だけが出る</figcaption></figure>
+<nav class="topbar">
+  <div class="wrap">
+    <div class="nav-in">
+      <a class="brand" href="#top" aria-label="ページの先頭へ">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-txt"><b>ポートフォリオ</b><i>Shiina.H</i></span>
+      </a>
+      <div class="links">
+        <a href="#mail">メール配信</a>
+        <a href="#lp">LP・フォーム</a>
+        <a href="#banner">バナー</a>
+        <a href="#auto">自動化</a>
+        <a href="#services">対応業務</a>
+        <a href="#skill">スキル</a>
+        <a href="#contact">ご相談</a>
+      </div>
     </div>
   </div>
+</nav>
 
-  <div class="work">
-    <h3>和食店「おせち」LP</h3>
-    <figure><img src="assets/lp-osechi-2.jpg" alt="和食店のおせちページ" loading="lazy"></figure>
-    <p>受け取り方法で申込先が変わる案件でした。店舗受け取りはTableCheckの予約・事前決済へ、配送は申込フォームへ進むように、ページの途中で導線を分けています。ページには商品紹介、注文の流れ、よくあるご質問を入れています。</p>
+<div class="wrap" id="top">
+
+  <!-- ============ hero ============ -->
+  <header class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow"><i aria-hidden="true"></i>Portfolio 2026</span>
+      <h1 class="hero-name">Shiina.H</h1>
+      <div class="hero-jp"><b>畑村 椎菜</b><span>HATAMURA SHIINA</span></div>
+      <p class="hero-lines">
+        Email Marketing / CRM / b→dash<br>
+        LP・フォーム制作 / GAS・RPA での自動化<br>
+        <strong>10年以上、東京で。</strong>
+      </p>
+      <div class="hero-actions">
+        <a class="btn-sun" href="#mail">
+          実績を見る
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn-neu" href="#contact">お仕事のご相談</a>
+      </div>
+    </div>
+
+    <div class="rig" id="rig">
+      <div class="rig-top">
+        <span class="rig-dot" aria-hidden="true"></span>
+        <span class="rig-title">配信モニター</span>
+        <span class="rig-meta">b→dash / GAS</span>
+      </div>
+
+      <div class="screen">
+        <div class="scan" aria-hidden="true"></div>
+        <div class="screen-head">
+          <span class="s-label" id="screenLabel">メール配信</span>
+          <span class="s-live"><i aria-hidden="true"></i>LIVE</span>
+        </div>
+
+        <div class="panels" id="panels">
+
+          <!-- panel 1 -->
+          <section class="panel is-on" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
+            <div class="kpis">
+              <div class="kpi"><b><span class="num" data-to="40.2" data-dec="1">0</span><i>%</i></b><span>開封率（平均）</span></div>
+              <div class="kpi"><b><span class="num" data-to="46">0</span><i>%</i></b><span>最高</span></div>
+              <div class="kpi"><b><span class="num" data-to="20">0</span><i>万人</i></b><span>配信規模・月3回</span></div>
+            </div>
+            <div class="vis">
+              <div class="stack">
+                <div class="blk"><em>01</em>季節のごあいさつ</div>
+                <div class="blk"><em>02</em>TOPICS</div>
+                <div class="blk"><em>03</em>施設ごとの紹介</div>
+                <div class="blk cta"><em>04</em>申込ボタン</div>
+                <div class="stack-scan" aria-hidden="true"></div>
+              </div>
+              <div class="gauge">
+                <div class="gauge-top"><span>開封率</span><b>約40<i>%</i></b></div>
+                <div class="g-track">
+                  <div class="g-fill" aria-hidden="true"></div>
+                  <div class="g-peak" aria-hidden="true"><span>最高 46%</span></div>
+                </div>
+                <div class="g-scale"><span>0</span><span>50</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- panel 2 -->
+          <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0">
+            <div class="kpis">
+              <div class="kpi"><b><span class="num" data-to="20">0</span>–<span class="num" data-to="30">0</span><i>本</i></b><span>LP・フォーム制作</span></div>
+              <div class="kpi"><b class="tiny">条件分岐</b><span>入力項目が切り替わる</span></div>
+              <div class="kpi"><b class="tiny">b→dash</b><span>上でデザインから</span></div>
+            </div>
+            <div class="vis one">
+              <div class="demo" id="demo">
+                <div class="demo-row">
+                  <span class="demo-lab">支払い方法</span>
+                  <div class="chips">
+                    <span class="chip">クレジット</span>
+                    <span class="chip" data-toggle>請求書払い</span>
+                  </div>
+                </div>
+                <div class="demo-reveal">
+                  <div class="demo-row">
+                    <span class="demo-lab">送付先</span>
+                    <div class="field" style="flex:1;">請求書の送付先住所を入力</div>
+                  </div>
+                </div>
+                <div class="demo-row">
+                  <span class="demo-lab">数量</span>
+                  <span class="qty"><span>−</span><b>1</b><span>＋</span></span>
+                  <span class="demo-total">合計 ¥12,960</span>
+                </div>
+              </div>
+            </div>
+            <p class="vis-note">選んだ内容に合わせて、必要な欄だけが出るフォームです。</p>
+          </section>
+
+          <!-- panel 3 -->
+          <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0">
+            <div class="kpis">
+              <div class="kpi"><b><span class="num" data-to="5">0</span><i>時間</i></b><span>予約確認（1日・以前）</span></div>
+              <div class="kpi"><b>1<i>時間未満</i></b><span>いま</span></div>
+              <div class="kpi"><b><span class="num" data-to="10">0</span><i>本+</i></b><span>GAS スクリプト</span></div>
+            </div>
+            <div class="flow" aria-hidden="true">
+              <div class="node">予約サイト</div>
+              <div class="edge"><i></i></div>
+              <div class="node">抽出</div>
+              <div class="edge"><i></i></div>
+              <div class="node">転記</div>
+              <div class="edge"><i></i></div>
+              <div class="node last">シート</div>
+            </div>
+            <div class="bars3">
+              <div class="b3-row"><span>以前</span><div class="b3-track"><i style="width:100%"></i></div><b>5時間</b></div>
+              <div class="b3-row"><span>いま</span><div class="b3-track"><i class="now" style="width:18%"></i></div><b>1時間未満</b></div>
+            </div>
+            <p class="vis-note">毎日手作業だった確認と転記をRPAに置きかえています。</p>
+          </section>
+
+        </div>
+      </div>
+
+      <div class="dials" role="tablist" aria-label="表示の切り替え">
+        <button class="dial" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true" data-panel="p1" data-label="メール配信">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+          <span>メール配信</span>
+        </button>
+        <button class="dial" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" data-panel="p2" data-label="LP・フォーム">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+          <span>LP・フォーム</span>
+        </button>
+        <button class="dial" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" data-panel="p3" data-label="自動化・GAS">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13z"/></svg>
+          <span>自動化・GAS</span>
+        </button>
+      </div>
+      <p class="rig-hint">ボタンで表示が切り替わります</p>
+    </div>
+  </header>
+
+  <!-- ============ stats ============ -->
+  <div class="stats reveal">
+    <div class="stat"><b>約20<span>万人</span></b><em>メルマガの配信規模（月3回）</em></div>
+    <div class="stat"><b>約40<span>%</span></b><em>メルマガ開封率（最高46%）</em></div>
+    <div class="stat"><b>200–700<span>万円</span></b><em>メルマガ経由の月間成約</em></div>
   </div>
 
-  <p class="more sub">ほかに、和食店の特選おせちLP、ギフトチケットの申込LP、年始の宿泊予約フォーム、入会・登録変更フォームなども制作しています。</p>
-</section>
+  <!-- ============ pickup ============ -->
+  <section id="pickup">
+    <h2 class="sec">PICK UP</h2>
+    <p class="lead">メールマーケティングを軸に、ページ制作と業務の自動化まで一通りやっています。</p>
+    <div class="cards">
+      <a class="card reveal" href="#mail">
+        <span class="thumb"><img src="assets/thumb-mail.jpg" width="520" height="239" alt="月次メルマガのデザイン" loading="lazy"></span>
+        <span class="card-body">
+          <span class="card-k">メール配信</span>
+          <h3>会員約20万人へ、月3回</h3>
+          <p>文面・デザイン・HTML・配信設定・配信後の計測まで、ひとりで担当しています。</p>
+          <span class="card-go">実績を見る</span>
+        </span>
+      </a>
+      <a class="card reveal" href="#lp">
+        <span class="thumb"><img src="assets/thumb-lp.jpg" width="520" height="268" alt="おせちの注文ページ" loading="lazy"></span>
+        <span class="card-body">
+          <span class="card-k">LP・フォーム</span>
+          <h3>注文までを、ひとつの流れに</h3>
+          <p>LPと申込フォームを20〜30本。選択に応じて入力欄が切り替わるフォームも組んでいます。</p>
+          <span class="card-go">実績を見る</span>
+        </span>
+      </a>
+      <a class="card reveal" href="#auto">
+        <span class="thumb thumb-dark">
+          <span class="tg">
+            <i>予約サイト</i>
+            <span class="tg-line"></span>
+            <i class="on">抽出・転記</i>
+            <span class="tg-line"></span>
+            <i>スプレッドシート</i>
+          </span>
+        </span>
+        <span class="card-body">
+          <span class="card-k">自動化</span>
+          <h3>1日5時間の確認を、1時間未満に</h3>
+          <p>RPAとGASで、毎日の確認・転記・資料づくりを自動化しています。</p>
+          <span class="card-go">実績を見る</span>
+        </span>
+      </a>
+    </div>
+  </section>
 
-<section id="banner">
-  <h2>バナー・チラシ</h2>
+  <!-- ============ mail ============ -->
+  <section id="mail">
+    <h2 class="sec">メール配信</h2>
+    <p class="lead">文面・デザイン・HTML・配信設定・配信後の計測まで、全部担当しています。</p>
+    <div class="mail-grid">
+      <figure class="reveal">
+        <div class="shot">
+          <div class="frame"><img src="assets/mail-newsletter.jpg" alt="大手飲食・宿泊グループの月次メルマガ" loading="lazy"></div>
+        </div>
+        <figcaption>大手飲食・宿泊グループの月次メルマガ。季節のごあいさつ、TOPICS、施設ごとの紹介、申込ボタンの順に並べています。<br><a class="btn-mini" href="assets/mail-newsletter.jpg" target="_blank" rel="noopener">全体を見る</a></figcaption>
+      </figure>
+      <figure class="reveal">
+        <div class="shot">
+          <div class="frame"><img src="assets/mail-hamakids.jpg" alt="教育系クライアントのメルマガテンプレート" loading="lazy"></div>
+        </div>
+        <figcaption>業務委託で担当している教育系クライアントのメルマガ。校舎名・担当者名・連絡先を差し替えるだけで使えるテンプレートにしています。<br><a class="btn-mini" href="assets/mail-hamakids.jpg" target="_blank" rel="noopener">全体を見る</a></figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <div class="bn-title">ヘアケア福袋セールの告知チラシ（3枚組）</div>
-  <p class="sub">1枚目でセールの内容を伝えて、2・3枚目にセットの中身と価格をまとめました。</p>
-  <div class="bn-grid">
-    <a href="assets/banner-hair-1.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-1.jpg" alt="ヘアケア福袋セールのメインビジュアル" loading="lazy"></a>
-    <a href="assets/banner-hair-2.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-2.jpg" alt="福袋セットA〜Eの内容と価格" loading="lazy"></a>
-    <a href="assets/banner-hair-3.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-3.jpg" alt="福袋セットF・Gと各アイテムの特徴" loading="lazy"></a>
-  </div>
+  <!-- ============ lp ============ -->
+  <section id="lp">
+    <h2 class="sec">LP・申込フォーム</h2>
+    <p class="lead">飲食・宿泊グループの公開ページです。デザインからコーディングまで、b→dash上で制作しました。</p>
 
-  <div class="bn-title">ヘアサロンのLINE限定クーポン</div>
-  <p class="sub">季節のあいさつ、割引額、利用期間・注意事項の順に並べました。</p>
-  <div class="bn-grid two">
-    <a href="assets/banner-hair-coupon.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-coupon.jpg" alt="ヘアサロンのLINE限定クーポンバナー" loading="lazy"></a>
-  </div>
+    <div class="work reveal">
+      <h3>料亭・飲食店「おせち」注文LP＋申込フォーム</h3>
+      <div class="shot"><img src="assets/lp-osechi-1.jpg" alt="おせちの注文ページ" loading="lazy"></div>
+      <p>おせち2種類を並べて、中身と価格を見比べられる構成にしました。数量は「−」「＋」のボタンで選ぶ形で、押すたびに合計金額がその場で変わります。</p>
+      <p>申込フォームは、選んだ内容に応じて入力項目が切り替わるようにJavaScriptを組みました。受け取り方法で「配送」を選ぶと配送先の欄が開き、支払い方法で「請求書払い」、送付方法で「郵送（別のご住所へ）」を選ぶと請求書の送付先欄が出ます。領収書の発行を希望したときだけ、宛名と但し書きの欄があらわれます。</p>
+      <div class="pair">
+        <figure>
+          <div class="shot"><img src="assets/lp-osechi-1-calc.jpg" alt="数量ボタンと合計金額の自動計算" loading="lazy"></div>
+          <figcaption>数量ボタンで合計金額が変わる</figcaption>
+        </figure>
+        <figure>
+          <div class="shot"><img src="assets/lp-osechi-1-form.jpg" alt="支払い方法や領収書の希望に応じて入力欄が切り替わるフォーム" loading="lazy"></div>
+          <figcaption>請求書払い・領収書希望を選ぶと、必要な欄だけが出る</figcaption>
+        </figure>
+      </div>
+    </div>
 
-  <div class="bn-title">キッズドレスの商品バナー（2点）</div>
-  <p class="sub">着用写真を大きく使って、特徴は3つのアイコンだけにしました。</p>
-  <div class="bn-grid two">
-    <a href="assets/banner-dress-blue.jpg" target="_blank" rel="noopener"><img src="assets/banner-dress-blue.jpg" alt="プリンセスドレスの訴求バナー" loading="lazy"></a>
-    <a href="assets/banner-dress-white.jpg" target="_blank" rel="noopener"><img src="assets/banner-dress-white.jpg" alt="コンクール向けドレスの訴求バナー" loading="lazy"></a>
-  </div>
-</section>
+    <div class="work reveal">
+      <h3>和食店「おせち」LP</h3>
+      <div class="shot"><img src="assets/lp-osechi-2.jpg" alt="和食店のおせちページ" loading="lazy"></div>
+      <p>受け取り方法で申込先が変わる案件でした。店舗受け取りはTableCheckの予約・事前決済へ、配送は申込フォームへ進むように、ページの途中で導線を分けています。ページには商品紹介、注文の流れ、よくあるご質問を入れています。</p>
+    </div>
 
-<section id="auto">
-  <h2>GAS・RPAでの業務改善</h2>
-  <h3>予約確認をRPAで自動化</h3>
-  <div class="ba"><b>1日5時間</b><small>から</small><b class="after">1時間未満</b><small>に</small></div>
-  <p>毎日手作業でやっていた予約情報の確認と転記を、RPAに置きかえました。</p>
+    <p class="lead reveal" style="margin-top:32px;margin-bottom:0;">ほかに、和食店の特選おせちLP、ギフトチケットの申込LP、年始の宿泊予約フォーム、入会・登録変更フォームなども制作しています。</p>
+  </section>
 
-  <h3 class="gap">GASでつくったもの（10本以上）</h3>
-  <ul class="list">
-    <li>日報・会議資料の自動作成</li><li>予約顧客一覧の自動更新</li><li>贈答用チケットの管理</li><li>受付返信メールの自動送信</li><li>成約チェック表の更新</li><li>勤怠管理表</li><li>顧客情報の照合・データ整備</li>
-  </ul>
+  <!-- ============ banner ============ -->
+  <section id="banner">
+    <h2 class="sec">バナー・チラシ</h2>
+    <div style="height:12px"></div>
 
-  <h3 class="gap">MAツールの移行</h3>
-  <p>SATORIからb→dashへの移行を実務で担当しました。ベンダーとのやりとり、SPF・DKIM・DMARCのDNS設定の調整、部署ごとに違うシステムのデータをまとめる設計、他部署の配信代行、会員登録とメール送信の仕組みづくりをしています。</p>
-</section>
+    <div class="bn-title reveal">ヘアケア福袋セールの告知チラシ（3枚組）</div>
+    <p class="bn-note reveal">1枚目でセールの内容を伝えて、2・3枚目にセットの中身と価格をまとめました。</p>
+    <div class="bn-grid reveal">
+      <a class="shot" href="assets/banner-hair-1.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-1.jpg" alt="ヘアケア福袋セールのメインビジュアル" loading="lazy"></a>
+      <a class="shot" href="assets/banner-hair-2.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-2.jpg" alt="福袋セットA〜Eの内容と価格" loading="lazy"></a>
+      <a class="shot" href="assets/banner-hair-3.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-3.jpg" alt="福袋セットF・Gと各アイテムの特徴" loading="lazy"></a>
+    </div>
 
-<section id="services">
-  <h2>お受けできる仕事</h2>
-  <dl class="skills svc">
-    <div><dt>メール・CRM</dt><dd>b→dashでの配信設定・運用、HTMLメールの制作・修正、セグメント配信と配信対象の管理、配信結果の集計・分析</dd></div>
-    <div><dt>Web制作・フォーム</dt><dd>LP・Webページの制作・更新、HTML・CSSでのデザイン調整、JavaScriptでの機能追加、Webフォームの制作・改善、バナー・配信用画像の制作</dd></div>
-    <div><dt>業務の自動化</dt><dd>GASでの業務自動化、スプレッドシートの整理、顧客データの照合・整備、業務フローの見直しの提案</dd></div>
-  </dl>
+    <div class="bn-title reveal">ヘアサロンのLINE限定クーポン</div>
+    <p class="bn-note reveal">季節のあいさつ、割引額、利用期間・注意事項の順に並べました。</p>
+    <div class="bn-grid two reveal">
+      <a class="shot" href="assets/banner-hair-coupon.jpg" target="_blank" rel="noopener"><img src="assets/banner-hair-coupon.jpg" alt="ヘアサロンのLINE限定クーポンバナー" loading="lazy"></a>
+    </div>
 
-  <h3 class="app">準備中のアプリ：チェックポイント</h3>
-  <p>子どもが朝のおしたく、帰ってからのこと、寝る前のことを「できた！」で進めていくアプリです。いま作っています。</p>
-  <a class="url" href="https://kodomo-quest.kodomo-lab.workers.dev" target="_blank" rel="noopener">kodomo-quest.kodomo-lab.workers.dev</a>
-</section>
+    <div class="bn-title reveal">キッズドレスの商品バナー（2点）</div>
+    <p class="bn-note reveal">着用写真を大きく使って、特徴は3つのアイコンだけにしました。</p>
+    <div class="bn-grid two reveal">
+      <a class="shot" href="assets/banner-dress-blue.jpg" target="_blank" rel="noopener"><img src="assets/banner-dress-blue.jpg" alt="プリンセスドレスの訴求バナー" loading="lazy"></a>
+      <a class="shot" href="assets/banner-dress-white.jpg" target="_blank" rel="noopener"><img src="assets/banner-dress-white.jpg" alt="コンクール向けドレスの訴求バナー" loading="lazy"></a>
+    </div>
+  </section>
 
-<section id="skill" class="tight">
-  <h2>スキル</h2>
-  <dl class="skills">
-    <div><dt>CRM・MA</dt><dd>b→dash、SATORI</dd></div>
-    <div><dt>Web</dt><dd>HTML、CSS、JavaScript、WordPress</dd></div>
-    <div><dt>自動化</dt><dd>Google Apps Script、RPA</dd></div>
-    <div><dt>データ</dt><dd>Google スプレッドシート、Excel</dd></div>
-    <div><dt>予約・顧客管理</dt><dd>TableCheck、陣屋コネクト、Sansan</dd></div>
-  </dl>
-</section>
+  <!-- ============ auto ============ -->
+  <section id="auto">
+    <h2 class="sec">GAS・RPAでの業務改善</h2>
+    <div style="height:12px"></div>
 
-<section id="contact">
-  <h2>お仕事のご相談</h2>
-  <p>CRM運用、メールマーケティング、Web制作、業務の自動化まわりのお仕事を探しています。</p>
-  <ul class="list">
-    <li>勤務形態：フルリモート（在宅）</li>
-    <li>稼働時間：平日 7:30〜15:30 が中心（会議は平日15:30まで）</li>
-    <li>契約形態：業務委託の継続契約が中心、単発も対応します</li>
-    <li>チャットでの連絡は業務時間内、即レスが得意です</li>
-    <li>メール：<a href="mailto:7roiyaru7@gmail.com">7roiyaru7@gmail.com</a></li>
-  </ul>
-</section>
+    <div class="reveal">
+      <h3>予約確認をRPAで自動化</h3>
+      <div class="ba" style="margin-top:14px;">
+        <span class="ba-big">1日5時間</span>
+        <span class="ba-arrow" aria-hidden="true">→</span>
+        <span><span class="ba-big now">1時間未満</span><br><small>毎日の確認・転記にかかる時間</small></span>
+      </div>
+      <p>毎日手作業でやっていた予約情報の確認と転記を、RPAに置きかえました。</p>
+    </div>
 
-<footer>© 2026 Shiina Hatamura</footer>
+    <div class="reveal" style="margin-top:44px;">
+      <h3>GASでつくったもの（10本以上）</h3>
+      <ul class="list">
+        <li>日報・会議資料の自動作成</li>
+        <li>予約顧客一覧の自動更新</li>
+        <li>贈答用チケットの管理</li>
+        <li>受付返信メールの自動送信</li>
+        <li>成約チェック表の更新</li>
+        <li>勤怠管理表</li>
+        <li>顧客情報の照合・データ整備</li>
+      </ul>
+    </div>
+
+    <div class="reveal" style="margin-top:44px;">
+      <h3>MAツールの移行</h3>
+      <p style="margin-top:10px;max-width:760px;">SATORIからb→dashへの移行を実務で担当しました。ベンダーとのやりとり、SPF・DKIM・DMARCのDNS設定の調整、部署ごとに違うシステムのデータをまとめる設計、他部署の配信代行、会員登録とメール送信の仕組みづくりをしています。</p>
+    </div>
+  </section>
+
+  <!-- ============ services ============ -->
+  <section id="services">
+    <h2 class="sec">お受けできる仕事</h2>
+    <div style="height:14px"></div>
+    <div class="pills reveal">
+      <div class="pill"><b>メール・CRM</b><span>b→dashでの配信設定・運用、HTMLメールの制作・修正、セグメント配信と配信対象の管理、配信結果の集計・分析</span></div>
+      <div class="pill"><b>Web制作・フォーム</b><span>LP・Webページの制作・更新、HTML・CSSでのデザイン調整、JavaScriptでの機能追加、Webフォームの制作・改善、バナー・配信用画像の制作</span></div>
+      <div class="pill"><b>業務の自動化</b><span>GASでの業務自動化、スプレッドシートの整理、顧客データの照合・整備、業務フローの見直しの提案</span></div>
+      <div class="pill"><b>予約・顧客管理</b><span>TableCheck、陣屋コネクト、Sansan の運用</span></div>
+    </div>
+
+    <div class="app-box reveal">
+      <h3>準備中のアプリ：チェックポイント</h3>
+      <p>子どもが朝のおしたく、帰ってからのこと、寝る前のことを「できた！」で進めていくアプリです。いま作っています。</p>
+      <a href="https://kodomo-quest.kodomo-lab.workers.dev" target="_blank" rel="noopener">kodomo-quest.kodomo-lab.workers.dev</a>
+    </div>
+  </section>
+
+  <!-- ============ skill ============ -->
+  <section id="skill">
+    <h2 class="sec">スキル</h2>
+    <div style="height:14px"></div>
+    <div class="pills reveal">
+      <div class="pill" style="box-shadow:var(--neu-in);"><b>CRM・MA</b><span>b→dash、SATORI</span></div>
+      <div class="pill" style="box-shadow:var(--neu-in);"><b>Web</b><span>HTML、CSS、JavaScript、WordPress</span></div>
+      <div class="pill" style="box-shadow:var(--neu-in);"><b>自動化</b><span>Google Apps Script、RPA</span></div>
+      <div class="pill" style="box-shadow:var(--neu-in);"><b>データ</b><span>Google スプレッドシート、Excel</span></div>
+    </div>
+  </section>
+
+  <!-- ============ contact ============ -->
+  <section id="contact">
+    <h2 class="sec">お仕事のご相談</h2>
+    <div style="height:16px"></div>
+    <div class="contact-box reveal">
+      <div>
+        <h3>CRM運用、メールマーケティング、Web制作、業務の自動化まわりのお仕事を探しています。</h3>
+        <p>フルリモートで、平日 7:30〜15:30 が中心です。まずはメールでご連絡ください。</p>
+        <div class="hero-actions">
+          <a class="btn-sun" href="mailto:7roiyaru7@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+            メールを送る
+          </a>
+        </div>
+      </div>
+      <ul class="list one" style="margin-top:0;">
+        <li>勤務形態：フルリモート（在宅）</li>
+        <li>稼働時間：平日 7:30〜15:30 が中心（会議は平日15:30まで）</li>
+        <li>契約形態：業務委託の継続契約が中心、単発も対応します</li>
+        <li>チャットでの連絡は業務時間内、即レスが得意です</li>
+        <li>メール：<a href="mailto:7roiyaru7@gmail.com">7roiyaru7@gmail.com</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 Shiina Hatamura</span>
+      <a href="#top">ページの先頭へ</a>
+    </div>
+  </footer>
 
 </div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* tab switching */
+  var dials = Array.prototype.slice.call(document.querySelectorAll('.dial'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var label = document.getElementById('screenLabel');
+
+  function select(dial, focus){
+    dials.forEach(function(d){
+      var on = d === dial;
+      d.setAttribute('aria-selected', on ? 'true' : 'false');
+      d.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){
+      p.classList.toggle('is-on', p.id === dial.dataset.panel);
+    });
+    if(label) label.textContent = dial.dataset.label;
+    if(focus){ dial.focus(); }
+    countUp(dial.dataset.panel);
+  }
+
+  dials.forEach(function(d, i){
+    d.addEventListener('click', function(){ select(d, false); });
+    d.addEventListener('keydown', function(e){
+      var next = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = dials[(i + 1) % dials.length];
+      if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = dials[(i - 1 + dials.length) % dials.length];
+      if(e.key === 'Home') next = dials[0];
+      if(e.key === 'End') next = dials[dials.length - 1];
+      if(next){ e.preventDefault(); select(next, true); }
+    });
+  });
+
+  /* count-up numbers */
+  var done = {};
+  function countUp(panelId){
+    var root = document.getElementById(panelId || 'p1');
+    if(!root) return;
+    var nums = root.querySelectorAll('.num');
+    Array.prototype.forEach.call(nums, function(el){
+      var key = panelId + ':' + Array.prototype.indexOf.call(nums, el);
+      if(done[key]) return;
+      done[key] = true;
+      var to = parseFloat(el.dataset.to);
+      var dec = parseInt(el.dataset.dec || '0', 10);
+      if(reduced || !isFinite(to)){ el.textContent = to.toFixed(dec); return; }
+      var start = performance.now(), dur = 1100;
+      function step(now){
+        var t = Math.min(1, (now - start) / dur);
+        var e = 1 - Math.pow(1 - t, 3);
+        el.textContent = (to * e).toFixed(dec);
+        if(t < 1) requestAnimationFrame(step);
+        else el.textContent = to.toFixed(dec);
+      }
+      el.textContent = (0).toFixed(dec);
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* the form demo in panel 2 can also be tapped */
+  var demo = document.getElementById('demo');
+  if(demo){
+    demo.addEventListener('click', function(e){
+      var t = e.target.closest('[data-toggle]');
+      if(t){ demo.classList.toggle('is-open'); }
+    });
+  }
+
+  /* reveal on scroll */
+  var reveals = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || reduced){
+    Array.prototype.forEach.call(reveals, function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.08});
+    Array.prototype.forEach.call(reveals, function(el){ io.observe(el); });
+  }
+
+  /* first paint */
+  countUp('p1');
+  if(!reduced){
+    setTimeout(function(){ countUp('p1'); }, 450);
+  }
+})();
+</script>
 </body>
 </html>
