@@ -4,4 +4,3 @@
 
 - `index.html` … サイト本体
 - `assets/` … 画像
-- `portfolio.pdf` … PDF版
