@@ -339,6 +339,15 @@
   }
   ul.list.one{grid-template-columns:1fr;}
 
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;margin-top:6px;}
+  .about-main p{font-size:13.5px;line-height:2.05;color:var(--sub);}
+  .about-main p+p{margin-top:14px;}
+  .about-note{background:var(--bg);border-radius:22px;padding:28px 30px;box-shadow:var(--neu);}
+  .about-note h3{font-size:14px;letter-spacing:.04em;color:var(--accent);}
+  .about-note p{margin-top:12px;font-size:13px;line-height:2;color:var(--ink);}
+  .about-note p+ p{margin-top:8px;}
+
   /* skills */
   .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px;}
   .pill{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:16px;padding:14px 18px;box-shadow:var(--neu-sm);}
@@ -387,6 +396,7 @@
     .pills{grid-template-columns:1fr;}
     .pill{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 18px;}
     .pill b{min-width:0;}
+    .about{grid-template-columns:1fr;gap:24px;}
     .links a{padding:8px 10px;font-size:12.5px;}
   }
   @media(max-width:560px){
@@ -451,6 +461,7 @@
         <a href="#lp">LP・フォーム</a>
         <a href="#banner">バナー</a>
         <a href="#auto">自動化</a>
+        <a href="#about">私について</a>
         <a href="#services">対応業務</a>
         <a href="#skill">スキル</a>
         <a href="#contact">ご相談</a>
@@ -652,7 +663,7 @@
   <!-- ============ mail ============ -->
   <section id="mail">
     <h2 class="sec">メール配信</h2>
-    <p class="lead">文面・デザイン・HTML・配信設定・配信後の計測まで、全部担当しています。</p>
+    <p class="lead">月3回、会員約20万人へ配信しています。配信して終わりではなく、開封と反応を見て次の文面に反映するところまでやっています。</p>
     <div class="mail-grid">
       <figure class="reveal">
         <div class="shot">
@@ -739,7 +750,7 @@
         <span class="ba-arrow" aria-hidden="true">→</span>
         <span><span class="ba-big now">1時間未満</span><br><small>毎日の確認・転記にかかる時間</small></span>
       </div>
-      <p>毎日手作業でやっていた予約情報の確認と転記を、RPAに置きかえました。</p>
+      <p>確認と転記は、毎日の決まった時間に自動で流れるようにしました。</p>
     </div>
 
     <div class="reveal" style="margin-top:44px;">
@@ -758,6 +769,23 @@
     <div class="reveal" style="margin-top:44px;">
       <h3>MAツールの移行</h3>
       <p style="margin-top:10px;max-width:760px;">SATORIからb→dashへの移行を実務で担当しました。ベンダーとのやりとり、SPF・DKIM・DMARCのDNS設定の調整、部署ごとに違うシステムのデータをまとめる設計、他部署の配信代行、会員登録とメール送信の仕組みづくりをしています。</p>
+    </div>
+  </section>
+
+  <!-- ============ about ============ -->
+  <section id="about">
+    <h2 class="sec">私について</h2>
+    <div class="about reveal">
+      <div class="about-main">
+        <p>メールマーケティングの実務を10年。会員約20万人のメルマガ運用を中心に、LP・フォームの制作、GASやRPAでの業務改善まで、手を動かしながら担当してきました。</p>
+        <p>配信して終わりではなく、開封や反応を見て、次の文面と導線を直すところまでが仕事だと思っています。</p>
+      </div>
+      <div class="about-note">
+        <h3>AI・自動化との向き合い方</h3>
+        <p>AIもGASもRPAも、仕事を丸投げする相手ではなく、定型の確認やチェックを引き受けてくれる相棒として使っています。</p>
+        <p>予約確認にかかっていた1日5時間が、いまは1時間未満です。作業時間は8割以上減りました。浮いた時間は、企画を考えたり、文章を練ったり、お客様への返信をしたりするほうに回しています。</p>
+        <p>作った仕組みは、引き継いだ人が自分で直せるように、手順とあわせて残しています。</p>
+      </div>
     </div>
   </section>
 
